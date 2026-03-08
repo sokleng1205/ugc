@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>UGC Prompt Generator</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen flex items-center justify-center">
+  <div class="bg-white shadow-lg rounded-lg p-6 w-full max-w-2xl">
+    <h1 class="text-2xl font-bold mb-4 text-center">UGC Video Prompt Generator</h1>
+    
+    <!-- Product Image Upload -->
+    <label class="block mb-2 font-semibold">Product Image</label>
+    <input type="file" id="imageInput" accept="image/*" class="mb-4 w-full border p-2 rounded">
+
+    <!-- Product Title -->
+    <label class="block mb-2 font-semibold">Product Title</label>
+    <input type="text" id="titleInput" placeholder="Enter product title" class="mb-4 w-full border p-2 rounded">
+
+    <!-- Product Features -->
+    <label class="block mb-2 font-semibold">Product Features</label>
+    <textarea id="featuresInput" placeholder="Enter product features..." class="mb-4 w-full border p-2 rounded"></textarea>
+
+    <!-- Style Selection -->
+    <label class="block mb-2 font-semibold">UGC Style</label>
+    <select id="styleInput" class="mb-4 w-full border p-2 rounded">
+      <option value="review">Review Style</option>
+      <option value="teaching">Teaching Style</option>
+      <option value="place">Lifestyle/Place Style</option>
+    </select>
+
+    <!-- Gender -->
+    <label class="block mb-2 font-semibold">Presenter</label>
+    <select id="genderInput" class="mb-4 w-full border p-2 rounded">
+      <option value="female">Female</option>
+      <option value="male">Male</option>
+    </select>
+
+    <!-- Generate Prompt -->
+    <button onclick="generatePrompt()" class="bg-blue-600 text-white px-4 py-2 rounded w-full">Generate Prompt</button>
+
+    <!-- Output -->
+    <div class="mt-6">
+      <h2 class="text-xl font-semibold mb-2">Generated Prompt</h2>
+      <textarea id="outputPrompt" readonly class="w-full border p-2 rounded h-40"></textarea>
+    </div>
+  </div>
+
+  <script>
+    function generatePrompt() {
+      const title = document.getElementById('titleInput').value;
+      const features = document.getElementById('featuresInput').value;
+      const style = document.getElementById('styleInput').value;
+      const gender = document.getElementById('genderInput').value;
+
+      const prompt = 
+Create a 30-second ${style} UGC video with a ${gender} presenter.
+Use the uploaded product image as reference.
+Start with a hook: "I just tried this new ${title}!"
+Highlight key features: ${features}.
+Show a short demo or teaching moment depending on style.
+End with a friendly call to action: "You should definitely check it out!"
+Casual, authentic tone, vertical format, optimized for TikTok/Instagram.
+      ;
+
+      document.getElementById('outputPrompt').value = prompt.trim();
+    }
+  </script>
+</body>
+</html>
